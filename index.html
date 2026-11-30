@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frequency Adverbs in Vietnamese · Learn Vietnamese with Hà</title>
+<style>
+  :root {
+    --bg: #faf8f5; --surface: #ffffff; --text: #2b2b2b; --muted: #6b6b6b;
+    --accent: #c0392b; --accent-soft: #fbe3e0; --border: #e6e1da;
+    --hl: #ffe9a8; --hl-active: #ffd35c; --ok: #2e8b57;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1a19; --surface: #262422; --text: #ece8e2; --muted: #a8a29a;
+      --accent: #ff8a7a; --accent-soft: #3a2723; --border: #3a3733;
+      --hl: #5c4d1e; --hl-active: #7d6a2a; --ok: #6fcf97;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1a19; --surface: #262422; --text: #ece8e2; --muted: #a8a29a;
+    --accent: #ff8a7a; --accent-soft: #3a2723; --border: #3a3733;
+    --hl: #5c4d1e; --hl-active: #7d6a2a; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
+    line-height: 1.7; font-size: 17px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  header .sub { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 22px 18px; margin-bottom: 22px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--accent); }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  h4 { font-size: 0.95rem; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .example { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+  .example .vi { display: block; }
+  .example .en { display: block; color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+  /* Reading passages: sentence pairs, Vietnamese line then English line beneath */
+  .pair { margin-bottom: 10px; }
+  .pair .vi { margin: 0; font-size: 1.08rem; }
+  .pair .en { display: none; margin: 2px 0 0; color: var(--muted); font-style: italic; font-size: 0.97rem; }
+  .show-en .pair .en { display: block; }
+  .w { background: var(--hl); border-radius: 4px; padding: 1px 3px; cursor: pointer; border-bottom: 1px dashed var(--accent); transition: background 0.15s; }
+  .w:hover { background: var(--hl-active); }
+  .w.active { background: var(--hl-active); outline: 2px solid var(--accent); }
+  .gloss { margin-top: 12px; min-height: 48px; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; display: none; }
+  .gloss.show { display: block; }
+  .gloss .term { font-weight: 700; color: var(--accent); }
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 8px 0 12px; }
+  .btn { font: inherit; font-size: 0.95rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-top: 14px; }
+  .btn:hover { background: var(--accent-soft); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { opacity: 0.9; background: var(--accent); }
+
+  /* Exercises */
+  ol.q { padding-left: 20px; }
+  ol.q li { margin-bottom: 14px; }
+  textarea.ans { width: 100%; min-height: 36px; max-height: 120px; font: inherit; font-size: 0.95rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; margin-top: 4px; }
+  .answer-key { display: none; margin-top: 12px; color: var(--muted); }
+  .answer-key.show { display: block; }
+  .blank { border: none; border-bottom: 2px solid var(--accent); background: transparent; color: var(--text); font: inherit; padding: 2px 4px; }
+  .blank.ok { border-bottom-color: var(--ok); color: var(--ok); }
+  .blank.bad { border-bottom-color: var(--accent); color: var(--accent); }
+  .score { font-weight: 600; margin-top: 10px; }
+  .blank.bad { text-decoration: line-through; }
+  .fix { color: var(--ok); font-weight: 600; margin-left: 8px; }
+  .result { margin-top: 6px; padding: 8px 12px; background: var(--bg); border-radius: 8px; font-size: 0.97rem; }
+  .result .en { display: block; color: var(--muted); font-style: italic; }
+  .vocab-list { columns: 2; column-gap: 24px; padding-left: 18px; }
+  .vocab-list li { break-inside: avoid; margin-bottom: 6px; }
+  @media (max-width: 520px) { .vocab-list { columns: 1; } table { font-size: 0.88rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Frequency Adverbs in Vietnamese</h1>
+  <p class="sub">Learn Vietnamese with Hà · Early B2</p>
+</header>
+
+<!-- 1. GRAMMAR -->
+<section>
+  <h2>1. Common frequency adverbs</h2>
+  <p>Frequency adverbs tell you how often an action happens. The table below lists the most common ones, from most frequent to least frequent, with an approximate percentage.</p>
+
+  <table>
+    <tr><th>Vietnamese</th><th>English</th><th>Frequency</th></tr>
+    <tr><td>luôn luôn / luôn</td><td>always</td><td>100%</td></tr>
+    <tr><td>thường</td><td>usually</td><td>about 80%</td></tr>
+    <tr><td>thường xuyên / hay</td><td>often, frequently</td><td>about 60%</td></tr>
+    <tr><td>thỉnh thoảng</td><td>sometimes</td><td>about 40%</td></tr>
+    <tr><td>đôi khi</td><td>occasionally</td><td>about 20%</td></tr>
+    <tr><td>ít khi / hiếm khi</td><td>rarely, seldom</td><td>about 10%</td></tr>
+    <tr><td>không bao giờ</td><td>never</td><td>0%</td></tr>
+  </table>
+
+  <h4>Examples</h4>
+  <div class="example"><span class="vi">Tôi thường dậy lúc sáu giờ sáng.</span><span class="en">I usually get up at six in the morning.</span></div>
+  <div class="example"><span class="vi">Chúng tôi luôn ăn tối cùng nhau vào buổi tối.</span><span class="en">We always have dinner together in the evening.</span></div>
+  <div class="example"><span class="vi">Bố tôi hay đọc báo sau bữa sáng.</span><span class="en">My father often reads the newspaper after breakfast.</span></div>
+  <div class="example"><span class="vi">Thỉnh thoảng, Quyền đi xem phim.</span><span class="en">Sometimes, Quyền goes to the movies.</span></div>
+  <div class="example"><span class="vi">Em trai tôi ít khi làm bài tập về nhà.</span><span class="en">My younger brother rarely does his homework.</span></div>
+  <div class="example"><span class="vi">Chị Lan không bao giờ uống cà phê vào buổi tối.</span><span class="en">Lan never drinks coffee in the evening.</span></div>
+  <div class="example"><span class="vi">Anh ấy thỉnh thoảng nấu ăn cho gia đình.</span><span class="en">He sometimes cooks for his family.</span></div>
+  <div class="example"><span class="vi">Bạn có thường đi bộ sau giờ làm không?</span><span class="en">Do you usually go for a walk after work?</span></div>
+  <div class="example"><span class="vi">Chúng tôi đôi khi đi siêu thị vào tối thứ sáu.</span><span class="en">We occasionally go to the supermarket on Friday evening.</span></div>
+  <div class="example"><span class="vi">Mẹ tôi thường nấu ăn vào cuối tuần.</span><span class="en">My mother usually cooks on the weekend.</span></div>
+</section>
+
+<!-- 2. READING 1 -->
+<section>
+  <h2>2. Bài đọc (reading) 1: Cuối tuần của Quyền (Quyền's weekend)</h2>
+  <p class="hint">Tap a highlighted word to see its meaning. Press the button to show the English translation under each Vietnamese sentence.</p>
+
+  <div class="passage-wrap" id="p1">
+    <div class="pair"><p class="vi"><span class="w" data-key="nvvp">Quyền là một nhân viên văn phòng</span>.</p><p class="en">Quyền is an office worker.</p></div>
+    <div class="pair"><p class="vi"><span class="w" data-key="anh">Anh ấy</span> <span class="w" data-key="batrong">rất bận rộn</span> từ thứ hai đến thứ sáu, nhưng vào <span class="w" data-key="cuoituan">cuối tuần</span>, anh ấy <span class="w" data-key="thuong">thường</span> rảnh.</p><p class="en">He is very busy from Monday to Friday, but on weekends he is usually free.</p></div>
+    <div class="pair"><p class="vi">Quyền <span class="w" data-key="thich">thích</span> <span class="w" data-key="dichoi">đi chơi</span> với <span class="w" data-key="banbe">bạn bè</span> vào tối thứ bảy và <span class="w" data-key="thinhthoang">thỉnh thoảng</span> <span class="w" data-key="xemphim">đi xem phim</span> hoặc <span class="w" data-key="chois">chơi thể thao</span>.</p><p class="en">Quyền likes to go out with friends on Saturday evening and sometimes goes to the movies or plays sports.</p></div>
+    <div class="pair"><p class="vi">Vào chủ nhật, Quyền <span class="w" data-key="thuong">thường</span> <span class="w" data-key="hoctienganh">dành thời gian học tiếng Anh</span>.</p><p class="en">On Sunday, Quyền usually spends time studying English.</p></div>
+    <div class="pair"><p class="vi">Anh ấy <span class="w" data-key="thuong">thường</span> học vào <span class="w" data-key="buoisang">buổi sáng</span> và sau đó <span class="w" data-key="nghingoi">nghỉ ngơi</span> hoặc <span class="w" data-key="docsach">đọc sách</span>.</p><p class="en">He usually studies in the morning and then rests or reads books.</p></div>
+    <div class="pair"><p class="vi">Quyền rất thích cuối tuần vì đó là thời gian để <span class="w" data-key="thugian">thư giãn</span> và làm những gì anh ấy <span class="w" data-key="yeuthich">yêu thích</span>.</p><p class="en">Quyền really loves the weekend because it is time to relax and do the things he loves.</p></div>
+
+    <div class="gloss"><span class="term"></span> — <span class="meaning"></span></div>
+    <button class="btn primary toggle-en">Show English translation</button>
+  </div>
+
+  <h3>Questions for Reading 1</h3>
+  <p class="hint">Answer in Vietnamese. Use a frequency adverb in your answer.</p>
+  <ol class="q">
+    <li>Quyền làm việc vào những ngày nào trong tuần?<textarea class="ans"></textarea></li>
+    <li>Quyền có đi chơi với bạn bè không? Khi nào?<textarea class="ans"></textarea></li>
+    <li>Vào chủ nhật, Quyền thường làm gì?<textarea class="ans"></textarea></li>
+    <li>Quyền học tiếng Anh vào lúc nào?<textarea class="ans"></textarea></li>
+    <li>Bạn có thích cuối tuần như Quyền không? Vì sao?<textarea class="ans"></textarea></li>
+  </ol>
+  <button class="btn" onclick="toggleAnswer(this)">Show sample answers</button>
+  <div class="answer-key">
+    <ol>
+      <li>Quyền làm việc từ thứ hai đến thứ sáu.</li>
+      <li>Có, Quyền <strong>thường</strong> đi chơi với bạn bè vào tối thứ bảy.</li>
+      <li>Quyền <strong>thường</strong> học tiếng Anh.</li>
+      <li>Quyền <strong>thường</strong> học vào buổi sáng.</li>
+      <li>Ví dụ: Có, tôi <strong>thường</strong> nghỉ ngơi vào cuối tuần vì tôi rất bận trong tuần.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. READING 2 -->
+<section>
+  <h2>3. Bài đọc (reading) 2: Một tuần của sinh viên (A university student's week)</h2>
+  <p class="hint">Tap a highlighted word to see its meaning. Press the button to show the English translation under each Vietnamese sentence.</p>
+
+  <div class="passage-wrap" id="p2">
+    <div class="pair"><p class="vi"><span class="w" data-key="svnam">Mai là sinh viên năm thứ hai</span> ở trường đại học.</p><p class="en">Mai is a second-year university student.</p></div>
+    <div class="pair"><p class="vi">Cô ấy <span class="w" data-key="thuongxuyen">thường xuyên</span> <span class="w" data-key="thuckhuya">thức khuya</span> để làm bài tập, nên <span class="w" data-key="doikhi">đôi khi</span> cô ấy cảm thấy rất <span class="w" data-key="met">mệt</span>.</p><p class="en">She often stays up late to do her homework, so sometimes she feels very tired.</p></div>
+    <div class="pair"><p class="vi">Mỗi sáng thứ tư, Mai <span class="w" data-key="luon">luôn có tiết học</span> tiếng Anh lúc tám giờ, nhưng cô ấy <span class="w" data-key="hiemkhi">hiếm khi đến trễ</span>.</p><p class="en">Every Wednesday morning, Mai always has an English class at eight o'clock, but she rarely arrives late.</p></div>
+    <div class="pair"><p class="vi">Cuối tuần, Mai <span class="w" data-key="thinhthoang">thỉnh thoảng</span> <span class="w" data-key="vequeh">về quê</span> <span class="w" data-key="thamboba">thăm bố mẹ</span>.</p><p class="en">On weekends, Mai sometimes goes home to visit her parents in the countryside.</p></div>
+    <div class="pair"><p class="vi">Mẹ cô ấy <span class="w" data-key="khongbao">không bao giờ quên</span> <span class="w" data-key="goidien">gọi điện</span> <span class="w" data-key="hoithan">hỏi thăm</span> con gái vào tối chủ nhật.</p><p class="en">Her mother never forgets to call and ask about her daughter on Sunday evening.</p></div>
+    <div class="pair"><p class="vi">Mai nói rằng dù bận rộn, cô ấy vẫn <span class="w" data-key="codgang">cố gắng</span> dành thời gian để học và <span class="w" data-key="canbang">nghỉ ngơi một cách cân bằng</span>.</p><p class="en">Mai says that even though she is busy, she still tries to make time to study and rest in a balanced way.</p></div>
+
+    <div class="gloss"><span class="term"></span> — <span class="meaning"></span></div>
+    <button class="btn primary toggle-en">Show English translation</button>
+  </div>
+
+  <h3>Questions for Reading 2</h3>
+  <p class="hint">Answer in Vietnamese.</p>
+  <ol class="q">
+    <li>Mai học năm thứ mấy?<textarea class="ans"></textarea></li>
+    <li>Mai có thường xuyên đi học muộn không?<textarea class="ans"></textarea></li>
+    <li>Mẹ của Mai thường làm gì vào tối chủ nhật?<textarea class="ans"></textarea></li>
+  </ol>
+  <button class="btn" onclick="toggleAnswer(this)">Show sample answers</button>
+  <div class="answer-key">
+    <ol>
+      <li>Mai là sinh viên năm thứ hai.</li>
+      <li>Không, Mai <strong>hiếm khi</strong> đi học muộn.</li>
+      <li>Mẹ của Mai <strong>không bao giờ quên</strong> gọi điện hỏi thăm con gái.</li>
+    </ol>
+  </div>
+
+  </section>
+
+<!-- 4. FILL IN THE BLANKS -->
+<section>
+  <h2>4. Bài tập: Điền trạng từ (Fill in the blanks)</h2>
+  <p class="hint">Choose the correct frequency adverb for each blank. The English meaning of each word is in brackets.</p>
+  <ol class="q" id="fillList">
+    <li data-ans="không bao giờ" data-full="Minh không bao giờ đi học muộn vì anh ấy rất đúng giờ." data-en="Minh never arrives late for school because he is very punctual.">Minh <select class="blank"><option value="">--</option><option value="luôn luôn">luôn luôn (always)</option><option value="thỉnh thoảng">thỉnh thoảng (sometimes)</option><option value="hiếm khi">hiếm khi (rarely)</option><option value="không bao giờ">không bao giờ (never)</option></select> đi học muộn vì anh ấy rất đúng giờ.</li>
+    <li data-ans="không bao giờ" data-full="Chị Lan không bao giờ uống cà phê vào buổi tối vì sợ mất ngủ." data-en="Lan never drinks coffee in the evening because she is afraid of losing sleep.">Chị Lan <select class="blank"><option value="">--</option><option value="luôn luôn">luôn luôn (always)</option><option value="thỉnh thoảng">thỉnh thoảng (sometimes)</option><option value="hiếm khi">hiếm khi (rarely)</option><option value="không bao giờ">không bao giờ (never)</option></select> uống cà phê vào buổi tối vì sợ mất ngủ.</li>
+    <li data-ans="hiếm khi" data-full="Bố tôi hiếm khi đi công tác, chỉ khoảng một năm một lần." data-en="My father rarely goes on business trips, only about once a year.">Bố tôi <select class="blank"><option value="">--</option><option value="luôn luôn">luôn luôn (always)</option><option value="thỉnh thoảng">thỉnh thoảng (sometimes)</option><option value="hiếm khi">hiếm khi (rarely)</option><option value="không bao giờ">không bao giờ (never)</option></select> đi công tác, chỉ khoảng một năm một lần.</li>
+    <li data-ans="thường" data-full="Mẹ tôi thường nấu ăn cho cả gia đình vào cuối tuần." data-en="My mother usually cooks for the whole family on weekends.">Mẹ tôi <select class="blank"><option value="">--</option><option value="luôn luôn">luôn luôn (always)</option><option value="thường">thường (usually)</option><option value="hiếm khi">hiếm khi (rarely)</option><option value="không bao giờ">không bao giờ (never)</option></select> nấu ăn cho cả gia đình vào cuối tuần.</li>
+  </ol>
+  <button class="btn primary" id="checkFill">Check answers</button>
+  <p class="score" id="score"></p>
+</section>
+
+<!-- 5. VOCAB -->
+<section>
+  <h2>5. Key vocabulary</h2>
+  <ul class="vocab-list">
+    <li><strong>nhân viên văn phòng</strong>: office worker</li>
+    <li><strong>bận rộn</strong>: busy</li>
+    <li><strong>rảnh</strong>: free (not busy)</li>
+    <li><strong>đi chơi</strong>: to go out, hang out</li>
+    <li><strong>thỉnh thoảng</strong>: sometimes</li>
+    <li><strong>thể thao</strong>: sport</li>
+    <li><strong>thư giãn</strong>: to relax</li>
+    <li><strong>yêu thích</strong>: to love, favorite</li>
+    <li><strong>thức khuya</strong>: to stay up late</li>
+    <li><strong>hiếm khi</strong>: rarely</li>
+    <li><strong>về quê</strong>: to go back to the countryside</li>
+    <li><strong>cố gắng</strong>: to try hard</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+  const glossary = {
+    nvvp: ["nhân viên văn phòng", "office worker"],
+    anh: ["anh ấy", "he (for a male person)"],
+    batrong: ["rất bận rộn", "very busy"],
+    cuoituan: ["cuối tuần", "weekend"],
+    thuong: ["thường", "usually (frequency adverb)"],
+    thuongxuyen: ["thường xuyên", "often, frequently (frequency adverb)"],
+    thich: ["thích", "to like"],
+    dichoi: ["đi chơi", "to go out, to hang out"],
+    banbe: ["bạn bè", "friends"],
+    thinhthoang: ["thỉnh thoảng", "sometimes (frequency adverb)"],
+    doikhi: ["đôi khi", "occasionally, sometimes (frequency adverb)"],
+    xemphim: ["đi xem phim", "to go to the movies"],
+    chois: ["chơi thể thao", "to play sports"],
+    hoctienganh: ["dành thời gian học tiếng Anh", "to spend time studying English"],
+    buoisang: ["buổi sáng", "morning"],
+    nghingoi: ["nghỉ ngơi", "to rest"],
+    docsach: ["đọc sách", "to read books"],
+    thugian: ["thư giãn", "to relax"],
+    yeuthich: ["yêu thích", "to love, to be fond of"],
+    svnam: ["sinh viên năm thứ hai", "second-year university student"],
+    thuckhuya: ["thức khuya", "to stay up late"],
+    met: ["mệt", "tired"],
+    luon: ["luôn có tiết học", "always has a class (luôn = always)"],
+    hiemkhi: ["hiếm khi đến trễ", "rarely arrives late (hiếm khi = rarely)"],
+    vequeh: ["về quê", "to go back to the countryside"],
+    thamboba: ["thăm bố mẹ", "to visit one's parents"],
+    khongbao: ["không bao giờ quên", "never forgets (không bao giờ = never)"],
+    goidien: ["gọi điện", "to make a phone call"],
+    hoithan: ["hỏi thăm", "to ask after someone, to check on someone"],
+    codgang: ["cố gắng", "to try hard"],
+    canbang: ["nghỉ ngơi một cách cân bằng", "to rest in a balanced way"]
+  };
+
+  // Word glossary: tap a highlighted word, meaning appears under its passage
+  document.querySelectorAll(".passage-wrap .w").forEach(el => {
+    el.addEventListener("click", () => {
+      const wrap = el.closest(".passage-wrap");
+      const key = el.dataset.key;
+      const [term, meaning] = glossary[key];
+      wrap.querySelectorAll(".w.active").forEach(x => x.classList.remove("active"));
+      wrap.querySelectorAll(`.w[data-key="${key}"]`).forEach(x => x.classList.add("active"));
+      const g = wrap.querySelector(".gloss");
+      g.querySelector(".term").textContent = term;
+      g.querySelector(".meaning").textContent = " " + meaning;
+      g.classList.add("show");
+    });
+  });
+
+  // Interleaved English translation toggle
+  document.querySelectorAll(".toggle-en").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".passage-wrap");
+      const on = wrap.classList.toggle("show-en");
+      btn.textContent = on ? "Hide English translation" : "Show English translation";
+    });
+  });
+
+  function toggleAnswer(btn) {
+    const key = btn.nextElementSibling;
+    const open = key.classList.toggle("show");
+    btn.textContent = open ? "Hide sample answers" : "Show sample answers";
+  }
+
+  document.getElementById("checkFill").addEventListener("click", () => {
+    let correct = 0;
+    const lis = document.querySelectorAll("#fillList li");
+    lis.forEach(li => {
+      const sel = li.querySelector("select");
+      const ans = li.dataset.ans;
+      li.querySelectorAll(".fix, .result").forEach(x => x.remove());
+      sel.classList.remove("ok", "bad");
+      if (sel.value === ans) {
+        sel.classList.add("ok");
+        correct++;
+      } else {
+        sel.classList.add("bad");
+        const fix = document.createElement("span");
+        fix.className = "fix";
+        fix.textContent = ans;
+        sel.after(fix);
+      }
+      const r = document.createElement("div");
+      r.className = "result";
+      r.innerHTML = `<strong>${li.dataset.full}</strong><span class="en">${li.dataset.en}</span>`;
+      li.appendChild(r);
+    });
+    document.getElementById("score").textContent = `${correct} / ${lis.length} correct.`;
+  });
+</script>
+</body>
+</html>
